@@ -8,12 +8,101 @@
 
     <xsl:output method="html" encoding="UTF-8" indent="yes"/>
 
-    <xsl:variable name="head">
+    <xsl:template name="layout">
+      <xsl:param name="content"/>
+      <xsl:text disable-output-escaping="yes">&lt;!DOCTYPE html&gt;&#10;</xsl:text>
 
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<link rel="alternate" type="application/atom+xml" title="Feed" href="{/site/@url}/feed.xml"/>
-<style>
+      <html lang="en">
+        <head>
+          <meta charset="utf-8"/>
+          <meta name="viewport" content="width=device-width, initial-scale=1"/>
+          <link rel="alternate" type="application/atom+xml" title="Feed" href="/feed.xml"/>
+          <link rel="stylesheet" type="text/css" href="/style.css"/>
+          <title><xsl:value-of select="@title"/></title>
+        </head>
+        <body>
+          <header><a href="/"><xsl:value-of select="/site/@title"/></a></header>
+          <xsl:copy-of select="$content"/>
+          <footer>
+            <xsl:for-each select="/site/pages/page">
+              <a href="{@path}/"><xsl:value-of select="@title"/></a> - 
+            </xsl:for-each>
+            <a href="/feed.xml">RSS</a>
+          </footer>
+        </body>
+      </html>
+
+    </xsl:template>
+
+    <xsl:template match="/site">
+
+        <!-- INDEX -->
+        <exsl:document href="index.html" method="html" encoding="UTF-8" indent="yes">
+          <xsl:call-template name="layout"><xsl:with-param name="content">
+
+              <xsl:for-each select="posts/post">
+                <p>
+                  <time><xsl:value-of select="@date"/></time><br/> 
+                  <a href="{@path}/"><xsl:value-of select="@title"/></a>
+                </p>
+              </xsl:for-each>
+
+          </xsl:with-param></xsl:call-template>
+        </exsl:document>
+
+        <!-- POSTS -->
+        <xsl:for-each select="posts/post">
+            <xsl:variable name="filename" select="concat(substring(@path, 2), '/index.html')"/>
+            <exsl:document href="{$filename}" method="html" encoding="UTF-8" indent="yes">
+              <xsl:call-template name="layout"><xsl:with-param name="content">
+
+                  <h1><xsl:value-of select="@title"/></h1>
+                  <time><xsl:value-of select="@date"/></time>
+                  <xsl:value-of select="." disable-output-escaping="yes"/>
+
+              </xsl:with-param></xsl:call-template>
+            </exsl:document>
+        </xsl:for-each>
+
+        <!-- PAGES -->
+        <xsl:for-each select="pages/page">
+            <xsl:variable name="filename" select="concat(substring(@path, 2), '/index.html')"/>
+            <exsl:document href="{$filename}" method="html" encoding="UTF-8" indent="yes">
+              <xsl:call-template name="layout"><xsl:with-param name="content">
+
+                  <h1><xsl:value-of select="@title"/></h1>
+                  <xsl:value-of select="." disable-output-escaping="yes"/>
+
+              </xsl:with-param></xsl:call-template>
+            </exsl:document>
+        </xsl:for-each>
+
+        <exsl:document href="feed.xml" method="xml" encoding="UTF-8" indent="yes">
+
+          <feed xmlns="http://www.w3.org/2005/Atom">
+            <title><xsl:value-of select="@title"/></title>
+            <link href="{@url}"/>
+            <link rel="self" href="{@url}/feed.xml"/>
+            <id><xsl:value-of select="@url"/>/</id>
+            <updated><xsl:value-of select="posts/post[1]/@date"/></updated>
+            <xsl:for-each select="posts/post">
+              <entry>
+                <title><xsl:value-of select="@title"/></title>
+                <link href="{//site/@url}{@path}/"/>
+                <id>urn:uuid:<xsl:value-of select="substring(@path, 2)"/></id>
+                <updated><xsl:value-of select="@date"/>T00:00:00Z</updated>
+                <content type="html">
+                  <xsl:text disable-output-escaping="yes">&lt;![CDATA[</xsl:text>
+                  <xsl:value-of select="." disable-output-escaping="yes"/>
+                  <xsl:text disable-output-escaping="yes">]]&gt;</xsl:text>
+                </content>
+              </entry>
+            </xsl:for-each>
+          </feed>
+
+        </exsl:document>
+
+        <exsl:document href="style.css" method="text" encoding="UTF-8" indent="yes">
 body {
   margin: 0 auto;
   padding: 0 20px;
@@ -63,111 +152,6 @@ img {
 #email input[type=checkbox] { display: none; }
 #email :checked ~ a { display: none; }
 #email :checked ~ i:nth-child(odd) { display: inline; }
-</style>
-
-    </xsl:variable>
-
-    <xsl:template name="footer">
-
-      <footer>
-        <xsl:for-each select="/site/pages/page">
-          <a href="{/site/@url}{@path}/"><xsl:value-of select="@title"/></a> - 
-        </xsl:for-each>
-        <a href="{/site/@url}/feed.xml">RSS</a>
-      </footer>
-
-    </xsl:template>
-
-    <xsl:template match="/site">
-
-        <!-- INDEX -->
-        <exsl:document href="index.html" method="html" encoding="UTF-8" indent="yes">
-
-<html lang="en">
-  <head>
-    <xsl:copy-of select="$head"/>
-    <title><xsl:value-of select="@title"/></title>
-  </head>
-  <body>
-    <header><a href="{@url}"><xsl:value-of select="@title"/></a></header>
-    <xsl:for-each select="posts/post">
-      <p>
-        <time><xsl:value-of select="@date"/></time><br/> 
-        <a href="{/site/@url}{@path}/"><xsl:value-of select="@title"/></a>
-      </p>
-    </xsl:for-each>
-    <xsl:call-template name="footer"/>
-  </body>
-</html>
-
-        </exsl:document>
-
-        <!-- POSTS -->
-        <xsl:for-each select="posts/post">
-            <xsl:variable name="filename" select="concat(substring(@path, 2), '/index.html')"/>
-            <exsl:document href="{$filename}" method="html" encoding="UTF-8" indent="yes">
-
-<html lang="en">
-  <head>
-    <xsl:copy-of select="$head"/>
-    <title><xsl:value-of select="@title"/> - <xsl:value-of select="/site/@title"/></title>
-  </head>
-  <body>
-    <header><a href="{/site/@url}"><xsl:value-of select="/site/@title"/></a></header>
-    <h1><xsl:value-of select="@title"/></h1>
-    <time><xsl:value-of select="@date"/></time>
-    <xsl:value-of select="." disable-output-escaping="yes"/>
-    <xsl:call-template name="footer"/>
-  </body>
-</html>
-
-            </exsl:document>
-        </xsl:for-each>
-
-        <!-- PAGES -->
-        <xsl:for-each select="pages/page">
-            <xsl:variable name="filename" select="concat(substring(@path, 2), '/index.html')"/>
-            <exsl:document href="{$filename}" method="html" encoding="UTF-8" indent="yes">
-
-<html lang="en">
-  <head>
-    <xsl:copy-of select="$head"/>
-    <title><xsl:value-of select="@title"/> - <xsl:value-of select="/site/@title"/></title>
-  </head>
-  <body>
-    <header><a href="{/site/@url}"><xsl:value-of select="/site/@title"/></a></header>
-    <h1><xsl:value-of select="@title"/></h1>
-    <xsl:value-of select="." disable-output-escaping="yes"/>
-    <xsl:call-template name="footer"/>
-  </body>
-</html>
-
-            </exsl:document>
-        </xsl:for-each>
-
-        <exsl:document href="feed.xml" method="xml" encoding="UTF-8" indent="yes">
-
-<feed xmlns="http://www.w3.org/2005/Atom">
-    <title><xsl:value-of select="@title"/></title>
-    <link href="{@url}"/>
-    <link rel="self" href="{@url}/feed.xml"/>
-    <id><xsl:value-of select="@url"/>/</id>
-    <updated><xsl:value-of select="posts/post[1]/@date"/></updated>
-    <xsl:for-each select="posts/post">
-    <entry>
-        <title><xsl:value-of select="@title"/></title>
-        <link href="{//site/@url}{@path}/"/>
-        <id>urn:uuid:<xsl:value-of select="substring(@path, 2)"/></id>
-        <updated><xsl:value-of select="@date"/>T00:00:00Z</updated>
-        <content type="html">
-            <xsl:text disable-output-escaping="yes">&lt;![CDATA[</xsl:text>
-            <xsl:value-of select="." disable-output-escaping="yes"/>
-            <xsl:text disable-output-escaping="yes">]]&gt;</xsl:text>
-        </content>
-    </entry>
-    </xsl:for-each>
-</feed>
-
         </exsl:document>
 
     </xsl:template>
