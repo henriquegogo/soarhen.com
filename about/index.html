@@ -4,76 +4,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="alternate" type="application/atom+xml" title="Feed" href="https://soarhen.com/feed.xml">
 <style>
-html {
-  font-family: monospace;
+body {
+  margin: 0 auto;
+  padding: 0 20px;
+  max-width: 800px;
+  font-family: serif;
   font-size: 1.1rem;
   line-height: 1.3;
   color: #444;
-  background: #DDE;
 }
-body {
-  margin: 0 auto;
-  padding: 20px;
-  max-width: 800px;
+header, footer {
+  width: 66%;
+  margin: 20px 0;
+  padding: 5px 0;
+  color: #AAA;
+}
+header a, footer a {
+  color: #AAA;
+  text-decoration: none;
 }
 header {
-  width: 66%;
-  margin-bottom: 30px;
-  padding-bottom: 5px;
-  color: #99B;
-  border-bottom: 2px solid #BBD;
-}
-header a {
-  color: #99B;
-  text-decoration: none;
   text-transform: uppercase;
+  border-bottom: 2px solid #DDD;
 }
 footer {
-  width: 66%;
-  margin-top: 30px;
   margin-left: 33%;
-  padding-top: 5px;
-  color: #99B;
   text-align: right;
-  border-top: 2px solid #BBD;
+  border-top: 2px solid #DDD;
 }
-footer a {
-  color: #99B;
-  text-decoration: none;
-}
-h1, h2, h3, h4, h5, h6 {
-  margin-top: 40px;
-  font-size: 1.1rem; 
-  text-transform: uppercase;
-}
-h1, h2, h3, h4, h5, h6, b, i, strong, em {
-  color: #000;
-}
-h1 { margin: 0; font-size: 1.2rem; }
-time { font-size: 0.9rem; color: #888; }
-a { color: #44B; }
+h1 { margin: 0; font-size: 1.3em; }
+h2 { font-size: 1.25em; }
+h3 { font-size: 1.2em; }
+ul, ol { padding-inline-start: 20px; }
 li { margin: 0.5rem 0; }
+time { color: #AAA; }
 pre code {
   display: block;
-  padding: 10px 30px;
+  padding: 10px 20px;
   color: #CCC;
   background: #111;
-  border-radius: 12px;
   overflow: auto;
 }
 img {
   max-width: 100%;
-  border: none;
-  border-radius: 12px;
 }
-#email label {
-  color: #44B;
-  text-decoration: underline;
-  cursor: pointer;
-}
+#email label { cursor: pointer; }
 #email i { display: none; }
 #email input[type=checkbox] { display: none; }
-#email :checked ~ label { display: none; }
+#email :checked ~ a { display: none; }
 #email :checked ~ i:nth-child(odd) { display: inline; }
 </style>
 <title>About - Henrique Soares</title>
@@ -89,8 +67,15 @@ img {
       <p>Leveraging over ten years in leadership roles, skilled in driving international teams to consistently deliver tangible, customer-centric solutions.</p>
 
       <p>Currently, focused on advanced research, specifically optimizing AI inference for local and edge environments.</p>
+
+      <p>You can reach me via
+        <span id="email">
+          <input type="checkbox" id="show"/>
+          <a href="javascript:"><label for="show">email</label></a>
+          <i>henrique</i><i>henrique</i><i>@</i><i>soarhen</i><i>soarhen</i><i>.com</i><i>.com</i>
+        </span>
+      </p>
     <footer><a href="https://soarhen.com/about/">About</a> - 
-        <a href="https://soarhen.com/contact/">Contact</a> - 
         <a href="https://soarhen.com/feed.xml">RSS</a></footer>
 </body>
 </html>

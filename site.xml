@@ -12,7 +12,7 @@
 
       <h2>The VRAM Problem: YuE2 Scenario</h2>
 
-      <p>I recently wanted to explore <a href="https://github.com/multimodal-art-projection/YuE" target="_blank">YuE2</a>: frontier music generation. The requirements were clear: <em>Linux, Python 3.12, an NVIDIA GPU supporting BF16, and critically, 24 GB of VRAM</em>. My setup, featuring an <em>NVIDIA GeForce RTX 3060 with only 6 GB of VRAM</em>, was fundamentally incompatible right out of the box.</p>
+      <p>I recently wanted to explore <a href="https://github.com/multimodal-art-projection/YuE" target="_blank">YuE2</a> AI music generation. The requirements were: <em>Linux, Python 3.12, an NVIDIA GPU with 24 GB of VRAM</em>. My setup, featuring an <em>NVIDIA GeForce RTX 3060 with only 6 GB of VRAM</em>, was fundamentally incompatible right out of the box.</p>
 
       <p>My first attempt was to adapt the existing code, leveraging PyTorch's CPU offloading capabilities. This required deep diving into the YuE2 source code, which was time-consuming and fragile-any update to the tool broke my customized solution. I needed a solution that was agnostic, something that could run without touching the underlying application code.</p>
 
@@ -186,15 +186,11 @@ confine() {
       <p>Leveraging over ten years in leadership roles, skilled in driving international teams to consistently deliver tangible, customer-centric solutions.</p>
 
       <p>Currently, focused on advanced research, specifically optimizing AI inference for local and edge environments.</p>
-    ]]></page>
 
-    <page
-      title="Contact"
-      path="/contact"><![CDATA[
       <p>You can reach me via
         <span id="email">
           <input type="checkbox" id="show"/>
-          <label for="show">email</label>
+          <a href="javascript:"><label for="show">email</label></a>
           <i>henrique</i><i>henrique</i><i>@</i><i>soarhen</i><i>soarhen</i><i>.com</i><i>.com</i>
         </span>
       </p>
